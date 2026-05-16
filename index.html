@@ -1,0 +1,654 @@
+Aqui está o código aprimorado com design profissional, relógio, data e funcionalidades completas:
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Calculadora Profissional | Black & Red Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Efeito de fundo com grid profissional */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .calculadora {
+            background: linear-gradient(145deg, #000000 0%, #0a0a0a 100%);
+            padding: 25px;
+            border-radius: 32px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(255, 0, 0, 0.2),
+                0 0 20px rgba(255, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(2px);
+            transition: transform 0.3s ease;
+        }
+
+        .calculadora:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Header com data e hora */
+        .info-header {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .data-container {
+            color: #ff3333;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dia-semana {
+            background: rgba(255, 0, 0, 0.15);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .hora-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .relogio {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff0000;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+        }
+
+        .ampm {
+            font-size: 0.8rem;
+            color: #ff6666;
+            font-weight: 500;
+        }
+
+        .separador-data {
+            color: #ff4444;
+            font-size: 0.8rem;
+        }
+
+        /* Display da calculadora */
+        .display-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        #display {
+            width: 100%;
+            height: 80px;
+            background: #0d0d0d;
+            border: 2px solid #2a0000;
+            border-radius: 20px;
+            font-size: 2.2rem;
+            color: #ff0000;
+            text-align: right;
+            padding: 0 20px;
+            outline: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        #display:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.3), inset 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Indicador de histórico (opcional) */
+        .historico-rapido {
+            position: absolute;
+            bottom: -20px;
+            right: 10px;
+            font-size: 0.7rem;
+            color: #ff6666;
+            opacity: 0.7;
+        }
+
+        /* Grade de botões */
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            height: 65px;
+            border-radius: 18px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        button:active::before {
+            width: 120%;
+            height: 120%;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Botões numéricos */
+        .num {
+            background: linear-gradient(145deg, #1e1e1e, #141414);
+            color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2a2a2a;
+        }
+
+        .num:hover {
+            background: linear-gradient(145deg, #2a2a2a, #1e1e1e);
+            border-color: #ff000044;
+            color: #ffcccc;
+        }
+
+        /* Botões de operação */
+        .op {
+            background: linear-gradient(145deg, #aa0000, #880000);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff3333;
+        }
+
+        .op:hover {
+            background: linear-gradient(145deg, #cc0000, #aa0000);
+            box-shadow: 0 6px 16px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Botão de limpar */
+        .limpar {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+
+        .limpar:hover {
+            background: linear-gradient(145deg, #333333, #222222);
+            color: #ff6666;
+        }
+
+        /* Botão igual */
+        .igual {
+            background: linear-gradient(145deg, #ff0000, #cc0000);
+            color: #000000;
+            font-weight: 800;
+            font-size: 1.6rem;
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+            border: 1px solid #ff6666;
+        }
+
+        .igual:hover {
+            background: linear-gradient(145deg, #ff2222, #ff0000);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Botão backspace */
+        .backspace {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            color: #ff8888;
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        .footer-feature {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #ff4444;
+            opacity: 0.6;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 480px) {
+            .calculadora {
+                padding: 18px;
+            }
+            
+            button {
+                height: 55px;
+                font-size: 1rem;
+            }
+            
+            .relogio {
+                font-size: 1.6rem;
+            }
+            
+            #display {
+                font-size: 1.8rem;
+                height: 70px;
+            }
+            
+            .igual {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <!-- Header com Data e Hora profissional -->
+        <div class="info-header">
+            <div class="data-container">
+                <span id="dataAtual" class="dia-semana"></span>
+                <span id="dataCompleta"></span>
+            </div>
+            <div class="hora-container">
+                <span class="relogio" id="relogioDigital">00:00:00</span>
+                <span class="ampm" id="ampmIndicador">AM</span>
+            </div>
+        </div>
+
+        <!-- Display da Calculadora -->
+        <div class="display-wrapper">
+            <input type="text" id="display" readonly value="0">
+            <div class="historico-rapido" id="historicoMsg">📐 pronto</div>
+        </div>
+
+        <!-- Teclado da Calculadora -->
+        <div class="botoes">
+            <button class="limpar" onclick="limparDisplay()">AC</button>
+            <button class="op" onclick="inserir('/')">÷</button>
+            <button class="op" onclick="inserir('*')">×</button>
+            <button class="backspace op" onclick="apagarUltimo()">⌫</button>
+
+            <button class="num" onclick="inserir('7')">7</button>
+            <button class="num" onclick="inserir('8')">8</button>
+            <button class="num" onclick="inserir('9')">9</button>
+            <button class="op" onclick="inserir('-')">−</button>
+
+            <button class="num" onclick="inserir('4')">4</button>
+            <button class="num" onclick="inserir('5')">5</button>
+            <button class="num" onclick="inserir('6')">6</button>
+            <button class="op" onclick="inserir('+')">+</button>
+
+            <button class="num" onclick="inserir('1')">1</button>
+            <button class="num" onclick="inserir('2')">2</button>
+            <button class="num" onclick="inserir('3')">3</button>
+            <button class="igual" style="grid-row: span 2; height: 142px;" onclick="calcular()">=</button>
+
+            <button class="num" style="grid-column: span 2;" onclick="inserir('0')">0</button>
+            <button class="num" onclick="inserir('.')">.</button>
+        </div>
+        
+        <div class="footer-feature">
+            BLACK & RED • PROFESSIONAL EDITION
+        </div>
+    </div>
+
+    <script>
+        // ==================== ELEMENTOS DOM ====================
+        const display = document.getElementById('display');
+        const relogioElement = document.getElementById('relogioDigital');
+        const ampmElement = document.getElementById('ampmIndicador');
+        const dataAtualElement = document.getElementById('dataAtual');
+        const dataCompletaElement = document.getElementById('dataCompleta');
+        const historicoMsg = document.getElementById('historicoMsg');
+
+        // ==================== FUNÇÕES DA CALCULADORA ====================
+        
+        // Insere valor no display com tratamento para evitar operadores repetidos e formatação
+        function inserir(valor) {
+            let currentValue = display.value;
+            
+            // Se o display estiver com "Erro" ou "0" inicial (e não for operador negativo), limpa antes de inserir
+            if (currentValue === "Erro" || (currentValue === "0" && !isNaN(valor) && valor !== '.')) {
+                display.value = '';
+            }
+            
+            // Evita múltiplos operadores consecutivos
+            const ultimoChar = display.value.slice(-1);
+            const operadores = ['+', '-', '*', '/'];
+            
+            if (operadores.includes(ultimoChar) && operadores.includes(valor)) {
+                // Substitui o último operador pelo novo
+                display.value = display.value.slice(0, -1) + valor;
+                atualizarHistorico("op substituído");
+                return;
+            }
+            
+            // Evita múltiplos pontos decimais no mesmo número
+            if (valor === '.') {
+                const partes = display.value.split(/[\+\-\*\/]/);
+                const ultimoNumero = partes[partes.length - 1];
+                if (ultimoNumero.includes('.')) {
+                    atualizarHistorico("ponto já utilizado");
+                    return;
+                }
+            }
+            
+            display.value += valor;
+            atualizarHistorico("digitando...");
+        }
+        
+        // Limpa completamente o display
+        function limparDisplay() {
+            display.value = '0';
+            atualizarHistorico("limpo");
+        }
+        
+        // Apaga o último caractere
+        function apagarUltimo() {
+            if (display.value === "Erro" || display.value === '0') {
+                display.value = '0';
+                return;
+            }
+            if (display.value.length === 1) {
+                display.value = '0';
+            } else {
+                display.value = display.value.slice(0, -1);
+            }
+            atualizarHistorico("apagado");
+        }
+        
+        // Avalia a expressão matemática de forma segura (sem eval inseguro)
+        function calcular() {
+            let expressao = display.value.trim();
+            
+            if (expressao === "" || expressao === "Erro") {
+                display.value = "0";
+                atualizarHistorico("entrada inválida");
+                return;
+            }
+            
+            // Substitui '×' visual por '*' para cálculo
+            let expressaoCalc = expressao.replace(/×/g, '*');
+            
+            // Validação básica para evitar caracteres perigosos
+            if (!/^[\d\s\+\-\*\/\.\(\)]+$/.test(expressaoCalc)) {
+                display.value = "Erro";
+                atualizarHistorico("expressão inválida");
+                return;
+            }
+            
+            try {
+                // Uso de Function para evitar os riscos do eval (mais seguro)
+                const calcularResultado = new Function('return (' + expressaoCalc + ')');
+                let resultado = calcularResultado();
+                
+                // Tratamento de resultados inválidos
+                if (!isFinite(resultado)) {
+                    display.value = "Erro";
+                    atualizarHistorico("divisão por zero");
+                    return;
+                }
+                
+                // Arredondamento para evitar decimais excessivos
+                if (typeof resultado === 'number') {
+                    resultado = parseFloat(resultado.toFixed(8));
+                    // Remove trailing zeros desnecessários
+                    if (resultado.toString().includes('.')) {
+                        resultado = parseFloat(resultado.toString());
+                    }
+                }
+                
+                display.value = resultado;
+                atualizarHistorico(`= ${resultado}`);
+                
+            } catch (error) {
+                display.value = "Erro";
+                atualizarHistorico("sintaxe inválida");
+                console.error("Erro no cálculo:", error);
+            }
+        }
+        
+        // Atualiza mensagem rápida de histórico
+        function atualizarHistorico(msg) {
+            historicoMsg.textContent = `📐 ${msg}`;
+            setTimeout(() => {
+                if (historicoMsg.textContent === `📐 ${msg}`) {
+                    historicoMsg.style.opacity = '0.5';
+                    setTimeout(() => {
+                        if (historicoMsg.textContent === `📐 ${msg}`) {
+                            historicoMsg.textContent = `📐 pronto`;
+                            historicoMsg.style.opacity = '0.7';
+                        }
+                    }, 800);
+                }
+            }, 1200);
+            historicoMsg.style.opacity = '1';
+        }
+        
+        // ==================== RELÓGIO E DATA EM TEMPO REAL ====================
+        
+        function atualizarRelogioData() {
+            const agora = new Date();
+            
+            // ----- Formatação da Hora (formato 12h com AM/PM) -----
+            let horas = agora.getHours();
+            const minutos = agora.getMinutes();
+            const segundos = agora.getSeconds();
+            const ampm = horas >= 12 ? 'PM' : 'AM';
+            
+            horas = horas % 12;
+            horas = horas ? horas : 12; // 12 meia-noite/meio-dia
+            const horasStr = horas.toString().padStart(2, '0');
+            const minutosStr = minutos.toString().padStart(2, '0');
+            const segundosStr = segundos.toString().padStart(2, '0');
+            
+            const horaCompleta = `${horasStr}:${minutosStr}:${segundosStr}`;
+            relogioElement.textContent = horaCompleta;
+            ampmElement.textContent = ampm;
+            
+            // ----- Formatação da Data (profissional e completa) -----
+            const diasSemana = ['DOMINGO', 'SEGUNDA', 'TERÇA', 'QUARTA', 'QUINTA', 'SEXTA', 'SÁBADO'];
+            const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 
+                          'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+            
+            const diaSemana = diasSemana[agora.getDay()];
+            const dia = agora.getDate();
+            const mes = meses[agora.getMonth()];
+            const ano = agora.getFullYear();
+            
+            // Exibe dia da semana e data completa
+            dataAtualElement.textContent = diaSemana;
+            dataCompletaElement.innerHTML = `${dia} de ${mes} de ${ano}`;
+        }
+        
+        // Atualiza relógio a cada segundo
+        setInterval(atualizarRelogioData, 1000);
+        atualizarRelogioData(); // Chamada inicial imediata
+        
+        // ==================== EVENTOS DE TECLADO (Acessibilidade Profissional) ====================
+        
+        document.addEventListener('keydown', function(event) {
+            const tecla = event.key;
+            
+            // Números e operadores básicos
+            if (/^[0-9]$/.test(tecla)) {
+                event.preventDefault();
+                inserir(tecla);
+            }
+            else if (tecla === '.') {
+                event.preventDefault();
+                inserir('.');
+            }
+            else if (tecla === '+' || tecla === '-' || tecla === '*' || tecla === '/') {
+                event.preventDefault();
+                let simbolo = tecla;
+                if (tecla === '*') simbolo = '*';
+                inserir(simbolo);
+            }
+            else if (tecla === 'Enter' || tecla === '=') {
+                event.preventDefault();
+                calcular();
+            }
+            else if (tecla === 'Escape') {
+                event.preventDefault();
+                limparDisplay();
+            }
+            else if (tecla === 'Backspace') {
+                event.preventDefault();
+                apagarUltimo();
+            }
+            else if (tecla === 'Delete') {
+                event.preventDefault();
+                limparDisplay();
+            }
+        });
+        
+        // Evita comportamento padrão de alguns atalhos
+        window.addEventListener('keydown', function(e) {
+            if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/' || 
+                e.key === 'Enter' || e.key === '=' || e.key === 'Escape' || 
+                e.key === 'Backspace' || (e.key >= '0' && e.key <= '9') || e.key === '.') {
+                if (!e.ctrlKey && !e.altKey) {
+                    e.preventDefault();
+                }
+            }
+        });
+        
+        // ==================== TRATAMENTO DE ERROS ADICIONAIS E ESTILO ====================
+        
+        // Garantir que display não fique vazio após ações
+        function validarDisplayVazio() {
+            if (display.value === '' || display.value === null) {
+                display.value = '0';
+            }
+        }
+        
+        // Interceptar inserção de operadores no início (corrige início negativo)
+        const originalInserir = inserir;
+        window.inserir = function(valor) {
+            if (display.value === '0' && (valor === '*' || valor === '/' || valor === '+' || valor === '.')) {
+                atualizarHistorico("inicie com número");
+                return;
+            }
+            if (display.value === '0' && valor === '-') {
+                originalInserir(valor);
+                return;
+            }
+            if (display.value === '0' && !isNaN(valor) && valor !== '.') {
+                display.value = '';
+            }
+            originalInserir(valor);
+            validarDisplayVazio();
+        };
+        
+        // Backup das funções originais
+        const originalLimpar = limparDisplay;
+        window.limparDisplay = function() {
+            originalLimpar();
+            validarDisplayVazio();
+        };
+        
+        const originalCalcular = calcular;
+        window.calcular = function() {
+            originalCalcular();
+            validarDisplayVazio();
+            if (display.value === "Erro") {
+                setTimeout(() => {
+                    if (display.value === "Erro") {
+                        // Opcional: após erro, limpar com clique ou comando, mas não resetamos automaticamente
+                        historicoMsg.textContent = "⚠️ erro, use AC";
+                    }
+                }, 1500);
+            }
+        };
+        
+        // Inicialização com mensagem amigável
+        window.addEventListener('load', () => {
+            display.value = '0';
+            atualizarHistorico("bem-vindo");
+            // Pequeno efeito visual
+            setTimeout(() => {
+                historicoMsg.style.opacity = '0.7';
+            }, 800);
+        });
+        
+        // Previne input manual no campo (readonly já, mas garantia extra)
+        display.addEventListener('keydown', (e) => {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Correção de layout responsivo para botão igual em grid (garantir altura certa em mobile)
+        function ajustarAlturaIgual() {
+            const igualBtn = document.querySelector('.igual');
+            if (igualBtn && window.innerWidth <= 480) {
+                igualBtn.style.height = '118px';
+            } else if (igualBtn) {
+                igualBtn.style.height = '142px';
+            }
+        }
+        
+        window.addEventListener('resize', ajustarAlturaIgual);
+        ajustarAlturaIgual();
+        
+        // Suporte a toque para melhor feedback mobile
+        const botoes = document.querySelectorAll('button');
+        botoes.forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.96)';
+            });
+            btn.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
+```
